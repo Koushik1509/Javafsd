@@ -1,0 +1,100 @@
+{
+  "info": {
+    "name": "FakeStore + Product CRUD API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Test phone\", \"price\": 499.99, \"description\": \"A sample product\", \"category\": \"electronics\", \"image\": \"https://example.com/phone.jpg\"}"
+        },
+        "url": "{{baseUrl}}/api/products"
+      }
+    },
+    {
+      "name": "Get all products (page 0)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products?page=0&size=10&sortBy=id&direction=asc"
+      }
+    },
+    {
+      "name": "Get product by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products/1"
+      }
+    },
+    {
+      "name": "Update product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Updated phone\", \"price\": 599.99, \"description\": \"Updated description\", \"category\": \"electronics\", \"image\": \"https://example.com/phone.jpg\"}"
+        },
+        "url": "{{baseUrl}}/api/products/1"
+      }
+    },
+    {
+      "name": "Delete product",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/products/1"
+      }
+    },
+    {
+      "name": "FakeStore - get all",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/fakestore/products"
+      }
+    },
+    {
+      "name": "FakeStore - get by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/fakestore/products/1"
+      }
+    },
+    {
+      "name": "Validation error example",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"\", \"price\": -2, \"description\": \"\", \"category\": \"\"}"
+        },
+        "url": "{{baseUrl}}/api/products"
+      }
+    }
+  ]
+}
